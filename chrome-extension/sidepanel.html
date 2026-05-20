@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1DB954">
+  <title>Spotify Premium A+</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="apple-touch-icon" href="images/icon-192.png">
+</head>
+<body>
+  <div id="bg"></div>
+  <div id="light"></div>
+  <div id="toast"></div>
+
+  <!-- Login Screen -->
+  <section id="login" class="screen">
+    <div class="card glass hero">
+      <div class="mark">♪</div>
+      <h1>Spotify Premium A+</h1>
+      <p>Elite player with dual themes, fluid animations & full playback control.</p>
+      <button id="connect" class="primary">Connect Spotify</button>
+      <button id="setup" class="text">Set up Client ID</button>
+    </div>
+  </section>
+
+  <!-- Settings Screen -->
+  <section id="settings" class="screen hide">
+    <header class="bar glass">
+      <button id="back" class="icon" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 18 9 12l6-6"/></svg>
+      </button>
+      <div>
+        <h2>Settings</h2>
+        <p>Themes, API, and visual controls</p>
+      </div>
+    </header>
+    <main class="grid">
+      <!-- Spotify Setup -->
+      <div class="card glass">
+        <h3>Spotify Setup</h3>
+        <label>Redirect URI</label>
+        <div class="copy">
+          <span id="redirect">Loading…</span>
+          <button id="copy" class="secondary">Copy</button>
+        </div>
+        <label>Client ID</label>
+        <input id="client" type="password" placeholder="Paste Spotify Client ID" autocomplete="off">
+        <div class="split">
+          <button id="save" class="secondary">Save</button>
+          <button id="saveConnect" class="primary">Save & Connect</button>
+        </div>
+      </div>
+
+      <!-- Theme Selection -->
+      <div class="card glass">
+        <h3>Appearance</h3>
+        <label>Theme</label>
+        <select id="theme">
+          <option value="system">System</option>
+          <option value="spotify-dark">Spotify Dark</option>
+          <option value="spotify-ultra">Spotify Ultra</option>
+          <option value="apple-light">Apple Music Light</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+        <label>Accent Color</label>
+        <select id="accent">
+          <option value="spotify">Spotify Green</option>
+          <option value="apple">Apple Red</option>
+          <option value="berry">Berry</option>
+          <option value="blue">Blue</option>
+          <option value="purple">Purple</option>
+          <option value="orange">Orange</option>
+        </select>
+        <label class="switch">
+          <span>Animated album background</span>
+          <input id="animated" type="checkbox" checked>
+        </label>
+        <label class="switch">
+          <span>Cursor glow depth</span>
+          <input id="depth" type="checkbox" checked>
+        </label>
+        <label class="switch">
+          <span>Dynamic extension icon</span>
+          <input id="dynicon" type="checkbox" checked>
+        </label>
+        <label class="switch">
+          <span>Reduce motion</span>
+          <input id="reduce" type="checkbox">
+        </label>
+      </div>
+
+      <!-- Playback Settings -->
+      <div class="card glass">
+        <h3>Playback</h3>
+        <label class="switch">
+          <span>Autoplay selections</span>
+          <input id="autoplay" type="checkbox" checked>
+        </label>
+        <label>Refresh rate (seconds)</label>
+        <input id="interval" type="number" min="2" max="30" value="5">
+        <button id="openWeb" class="secondary full">Open Spotify Web Player</button>
+        <button id="logout" class="danger full">Disconnect Account</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- Player Screen -->
+  <section id="app" class="screen hide">
+    <header class="bar glass">
+      <div class="user">
+        <div id="mini"></div>
+        <div>
+          <b id="user">Spotify</b>
+          <span id="device">No active device</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="gear" class="icon" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.98l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.8 1.8 0 0 0 15 19.4a1.8 1.8 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.8 1.8 0 0 0-1-1.6 1.8 1.8 0 0 0-1.98.36l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.8 1.8 0 0 0 4.6 15a1.8 1.8 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.8 1.8 0 0 0 1.6-1 1.8 1.8 0 0 0-.36-1.98l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.8 1.8 0 0 0 9 4.6a1.8 1.8 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.8 1.8 0 0 0 1 1.6 1.8 1.8 0 0 0 1.98-.36l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.8 1.8 0 0 0 19.4 9a1.8 1.8 0 0 0 1.6 1h.1a2 2 0 1 1 0 4h-.1a1.8 1.8 0 0 0-1.6 1Z"/></svg>
+        </button>
+        <button id="open" class="icon" aria-label="Open Spotify">
+          <svg viewBox="0 0 24 24"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <nav id="tabs" class="tabs glass">
+      <button class="tab active" data-tab="player">Player</button>
+      <button class="tab" data-tab="playlists">Playlists</button>
+      <button class="tab" data-tab="search">Search</button>
+    </nav>
+
+    <main id="content">
+      <!-- Player Pane -->
+      <section id="player" class="pane">
+        <div id="empty" class="empty hide">
+          <h3>No playback yet</h3>
+          <p>Open Spotify or select music to start.</p>
+        </div>
+        <div class="player glass">
+          <div class="artbox">
+            <div id="glow"></div>
+            <img id="art" alt="Album art">
+            <div id="placeholder">♪</div>
+          </div>
+          <div id="wave" class="wave"></div>
+          <div class="meta">
+            <button id="like" class="heart" aria-label="Like">
+              <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.7 0L12 5.7l-1.1-1.1a5.4 5.4 0 0 0-7.7 7.7l1.1 1.1L12 21l7.7-7.6 1.1-1.1a5.4 5.4 0 0 0 0-7.7Z"/></svg>
+            </button>
+            <h1 id="title">—</h1>
+            <p id="artist">—</p>
+            <span id="album">—</span>
+          </div>
+          <div class="progress">
+            <span id="cur">0:00</span>
+            <div id="bar"><div id="fill"></div></div>
+            <span id="dur">0:00</span>
+          </div>
+          <div class="controls">
+            <button id="shuffle" class="pill">Shuffle</button>
+            <button id="prev" class="round" aria-label="Previous">
+              <svg viewBox="0 0 24 24"><path d="M19 20 9 12l10-8v16Z"/><path d="M5 19V5"/></svg>
+            </button>
+            <button id="play" class="play" aria-label="Play/Pause">
+              <svg id="playI" viewBox="0 0 24 24"><path d="M8 5v14l11-7-11-7Z"/></svg>
+              <svg id="pauseI" class="hide" viewBox="0 0 24 24"><path d="M7 5h4v14H7V5Z"/><path d="M13 5h4v14h-4V5Z"/></svg>
+            </button>
+            <button id="next" class="round" aria-label="Next">
+              <svg viewBox="0 0 24 24"><path d="m5 4 10 8-10 8V4Z"/><path d="M19 5v14"/></svg>
+            </button>
+            <button id="repeat" class="pill">Repeat</button>
+          </div>
+          <div class="vol">
+            <button id="mute" class="icon" aria-label="Mute">
+              <svg viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+            </button>
+            <input id="volume" type="range" min="0" max="100" value="70" aria-label="Volume">
+          </div>
+        </div>
+      </section>
+
+      <!-- Playlists Pane -->
+      <section id="playlists" class="pane hide">
+        <div class="head">
+          <div>
+            <h2>Playlists</h2>
+            <p>Your library and mixes</p>
+          </div>
+          <button id="refresh" class="secondary">Refresh</button>
+        </div>
+        <div class="dj glass">
+          <div>DJ</div>
+          <section>
+            <b>Spotify DJ</b>
+            <span>Personalized DJ session</span>
+          </section>
+          <button id="dj" class="primary">Play DJ</button>
+        </div>
+        <div id="plist" class="list"></div>
+      </section>
+
+      <!-- Search Pane -->
+      <section id="search" class="pane hide">
+        <div class="search glass">
+          <span>⌕</span>
+          <input id="q" type="search" placeholder="Search songs, artists, albums" aria-label="Search">
+          <button id="clear" class="text hide" aria-label="Clear search">✕</button>
+        </div>
+        <div id="results" class="list"></div>
+      </section>
+    </main>
+  </section>
+
+  <script src="service-worker-loader.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
