@@ -1,0 +1,227 @@
+/* ================================================================
+   MATERIAL 3 DESIGN SYSTEM - Expressive Theme
+   ================================================================ */
+
+:root {
+  /* Light theme */
+  --md-sys-color-primary: #1db954;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #abecc8;
+  --md-sys-color-on-primary-container: #00210b;
+  
+  --md-sys-color-secondary: #52b69a;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #b5ede5;
+  --md-sys-color-on-secondary-container: #002018;
+  
+  --md-sys-color-tertiary: #6750a4;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #eaddff;
+  --md-sys-color-on-tertiary-container: #21005e;
+  
+  --md-sys-color-error: #b3261e;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #f9dedc;
+  --md-sys-color-on-error-container: #410e0b;
+  
+  --md-sys-color-background: #fffbfe;
+  --md-sys-color-on-background: #1c1b1f;
+  --md-sys-color-surface: #fffbfe;
+  --md-sys-color-on-surface: #1c1b1f;
+  --md-sys-color-surface-variant: #e7e0ec;
+  --md-sys-color-on-surface-variant: #49454e;
+  
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-outline-variant: #c4c7c5;
+  
+  /* Dark theme */
+  --md-dark-primary: #72dfa8;
+  --md-dark-on-primary: #003a1b;
+  --md-dark-primary-container: #1f5e3a;
+  --md-dark-on-primary-container: #abecc8;
+  
+  --md-dark-secondary: #a1d8c8;
+  --md-dark-on-secondary: #00382d;
+  --md-dark-secondary-container: #1d4a42;
+  --md-dark-on-secondary-container: #b5ede5;
+  
+  --md-dark-surface: #1c1b1f;
+  --md-dark-on-surface: #e6e1e6;
+  
+  /* Spacing */
+  --md-spacing-1: 0.25rem;
+  --md-spacing-2: 0.5rem;
+  --md-spacing-3: 0.75rem;
+  --md-spacing-4: 1rem;
+  --md-spacing-5: 1.5rem;
+  --md-spacing-6: 2rem;
+  --md-spacing-7: 2.5rem;
+  --md-spacing-8: 3rem;
+  
+  /* Typography */
+  --md-type-display-large: 3.5rem;
+  --md-type-display-medium: 2.8rem;
+  --md-type-display-small: 2.2rem;
+  --md-type-headline-large: 1.875rem;
+  --md-type-headline-medium: 1.5rem;
+  --md-type-headline-small: 1.25rem;
+  --md-type-title-large: 1.375rem;
+  --md-type-title-medium: 1rem;
+  --md-type-title-small: 0.875rem;
+  --md-type-body-large: 1rem;
+  --md-type-body-medium: 0.875rem;
+  --md-type-body-small: 0.75rem;
+  --md-type-label-large: 0.875rem;
+  --md-type-label-medium: 0.75rem;
+  --md-type-label-small: 0.625rem;
+  
+  /* Corner radius */
+  --md-shape-corner-none: 0;
+  --md-shape-corner-xs: 0.25rem;
+  --md-shape-corner-sm: 0.5rem;
+  --md-shape-corner-md: 0.75rem;
+  --md-shape-corner-lg: 1rem;
+  --md-shape-corner-xl: 1.5rem;
+  --md-shape-corner-2xl: 2rem;
+  --md-shape-corner-full: 999px;
+  
+  /* Shadows */
+  --md-shadow-none: none;
+  --md-shadow-1: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --md-shadow-2: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+  --md-shadow-3: 0 10px 20px rgba(0, 0, 0, 0.19), 0 6px 6px rgba(0, 0, 0, 0.23);
+  --md-shadow-4: 0 15px 25px rgba(0, 0, 0, 0.15), 0 5px 10px rgba(0, 0, 0, 0.05);
+  --md-shadow-5: 0 20px 40px rgba(0, 0, 0, 0.2);
+  
+  /* Duration */
+  --md-motion-duration-short1: 50ms;
+  --md-motion-duration-short2: 100ms;
+  --md-motion-duration-short3: 150ms;
+  --md-motion-duration-short4: 200ms;
+  --md-motion-duration-medium1: 250ms;
+  --md-motion-duration-medium2: 300ms;
+  --md-motion-duration-medium3: 350ms;
+  --md-motion-duration-medium4: 400ms;
+  --md-motion-duration-long1: 450ms;
+  --md-motion-duration-long2: 500ms;
+  --md-motion-duration-long3: 550ms;
+  --md-motion-duration-long4: 600ms;
+  
+  /* Easing */
+  --md-motion-easing-linear: linear;
+  --md-motion-easing-standard: cubic-bezier(0.2, 0, 0.8, 1);
+  --md-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --md-motion-easing-standard-accelerate: cubic-bezier(0.8, 0, 1, 1);
+  --md-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --md-sys-color-primary: var(--md-dark-primary);
+  --md-sys-color-on-primary: var(--md-dark-on-primary);
+  --md-sys-color-primary-container: var(--md-dark-primary-container);
+  --md-sys-color-on-primary-container: var(--md-dark-on-primary-container);
+  --md-sys-color-secondary: var(--md-dark-secondary);
+  --md-sys-color-on-secondary: var(--md-dark-on-secondary);
+  --md-sys-color-surface: var(--md-dark-surface);
+  --md-sys-color-on-surface: var(--md-dark-on-surface);
+  --md-sys-color-background: #121212;
+  --md-sys-color-on-background: #e6e1e6;
+}
+
+/* AMOLED theme */
+[data-theme="amoled"] {
+  --md-sys-color-background: #000000;
+  --md-sys-color-surface: #0a0a0a;
+  --md-sys-color-on-background: #e6e1e6;
+  --md-sys-color-on-surface: #e6e1e6;
+}
+
+/* Typography Classes */
+.text-display-large {
+  font-size: var(--md-type-display-large);
+  font-weight: 400;
+  line-height: 4rem;
+  letter-spacing: -0.015625rem;
+}
+
+.text-headline-large {
+  font-size: var(--md-type-headline-large);
+  font-weight: 400;
+  line-height: 2.5rem;
+  letter-spacing: 0;
+}
+
+.text-headline-medium {
+  font-size: var(--md-type-headline-medium);
+  font-weight: 500;
+  line-height: 2rem;
+  letter-spacing: 0;
+}
+
+.text-title-large {
+  font-size: var(--md-type-title-large);
+  font-weight: 600;
+  line-height: 1.75rem;
+  letter-spacing: 0.0125rem;
+}
+
+.text-body-large {
+  font-size: var(--md-type-body-large);
+  font-weight: 400;
+  line-height: 1.5rem;
+  letter-spacing: 0.03125rem;
+}
+
+.text-body-medium {
+  font-size: var(--md-type-body-medium);
+  font-weight: 500;
+  line-height: 1.25rem;
+  letter-spacing: 0.025rem;
+}
+
+.text-label-large {
+  font-size: var(--md-type-label-large);
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.0078125rem;
+  text-transform: uppercase;
+}
+
+/* Surface styling */
+.surface {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+}
+
+.surface-variant {
+  background-color: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* State layers */
+.state-layer-hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .state-layer-hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.state-layer-focus {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .state-layer-focus {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.state-layer-pressed {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .state-layer-pressed {
+  background-color: rgba(255, 255, 255, 0.12);
+}
