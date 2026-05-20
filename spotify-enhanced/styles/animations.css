@@ -1,0 +1,562 @@
+/* ================================================================
+   ANIMATIONS - Premium Fluid Motion
+   ================================================================ */
+
+/* Entry animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Exit animations */
+@keyframes slideOutUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Album art animations */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.3;
+    filter: blur(36px);
+  }
+  50% {
+    opacity: 0.5;
+    filter: blur(32px);
+  }
+}
+
+@keyframes albumRotate {
+  from {
+    transform: rotateY(0deg) scale(1);
+  }
+  to {
+    transform: rotateY(360deg) scale(1.02);
+  }
+}
+
+/* Music visualization animations */
+@keyframes waveAnimation {
+  0%, 100% {
+    height: 20px;
+  }
+  50% {
+    height: 40px;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.95);
+  }
+}
+
+/* Button interactions */
+@keyframes buttonPress {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes buttonHover {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+/* Shimmer effect for loading */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+/* Bounce animations */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Flip animation */
+@keyframes flip {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Rotate animation */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Gradient shift */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glow effect */
+@keyframes glow {
+  0%, 100% {
+    text-shadow: 0 0 5px rgba(29, 185, 84, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(29, 185, 84, 0.8);
+  }
+}
+
+/* Particles animation */
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(50px);
+    opacity: 0;
+  }
+}
+
+/* Progress fill animation */
+@keyframes progressFill {
+  from {
+    width: 0%;
+  }
+}
+
+/* Smooth transitions for theme changes */
+html {
+  transition: background-color 0.3s var(--md-motion-easing-standard),
+              color 0.3s var(--md-motion-easing-standard);
+}
+
+/* Tab switch animation */
+.tab-pane.active {
+  animation: fadeIn 0.3s var(--md-motion-easing-standard);
+}
+
+.tab-pane.exiting {
+  animation: fadeOut 0.2s var(--md-motion-easing-standard) forwards;
+}
+
+/* Screen transitions */
+.screen.entering {
+  animation: fadeIn 0.3s var(--md-motion-easing-standard);
+}
+
+.screen.exiting {
+  animation: fadeOut 0.2s var(--md-motion-easing-standard) forwards;
+}
+
+/* Song change animation */
+@keyframes songExit {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.95);
+  }
+}
+
+@keyframes songEnter {
+  from {
+    opacity: 0;
+    transform: translateX(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Playlist item hover state */
+.item-entering {
+  animation: slideUp 0.3s var(--md-motion-easing-emphasized-decelerate);
+}
+
+/* Toast animations */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Search results animation */
+.search-result-entering {
+  animation: slideUp 0.4s var(--md-motion-easing-emphasized-decelerate);
+}
+
+/* Staggered animation for list items */
+@keyframes staggerFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.items-list .item {
+  animation: staggerFadeIn 0.4s var(--md-motion-easing-emphasized-decelerate) backwards;
+}
+
+.items-list .item:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.items-list .item:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.items-list .item:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.items-list .item:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+.items-list .item:nth-child(5) {
+  animation-delay: 0.2s;
+}
+
+.items-list .item:nth-child(n + 6) {
+  animation-delay: 0.3s;
+}
+
+/* Reduce motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Water drop effect */
+@keyframes waterDrop {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 40px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Hover glow effect */
+.btn-primary:hover,
+.btn-play:hover {
+  animation: buttonHover 0.3s var(--md-motion-easing-standard) forwards;
+}
+
+/* Text animation */
+@keyframes textReveal {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Icon rotation on active state */
+@keyframes iconRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(180deg);
+  }
+}
+
+/* Subtle background animation */
+@keyframes backgroundShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Connecting animation for loading state */
+@keyframes connecting {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* Success checkmark animation */
+@keyframes checkmark {
+  0% {
+    stroke-dashoffset: 30;
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Error X animation */
+@keyframes errorX {
+  0% {
+    transform: rotate(-45deg) scale(0);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Smooth volume slider movement */
+input[type="range"]::-webkit-slider-thumb {
+  transition: all var(--md-motion-duration-short3) var(--md-motion-easing-standard);
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Smooth progress bar interaction */
+.progress-bar:hover .progress-fill {
+  filter: brightness(1.1);
+}
+
+/* Keyboard focus animations */
+button:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--md-sys-color-primary);
+  outline-offset: 2px;
+}
+
+/* Premium card shadow animation on hover */
+.settings-card:hover {
+  box-shadow: var(--md-shadow-3);
+}
+
+/* Smooth color transitions for accent changes */
+html[data-accent] * {
+  transition: color 0.4s var(--md-motion-easing-standard),
+              background-color 0.4s var(--md-motion-easing-standard),
+              border-color 0.4s var(--md-motion-easing-standard);
+}
+
+/* Subtle scale effect on interactive elements */
+.btn-pill:hover,
+.color-btn:hover {
+  animation: scaleIn 0.2s var(--md-motion-easing-standard) forwards;
+}
+
+/* Music wave bars animation */
+.wave-bar {
+  animation: waveAnimation 0.6s ease-in-out infinite;
+}
+
+/* Stagger wave bars */
+.wave-bar:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.wave-bar:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.wave-bar:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+/* Premium transition for all state changes */
+* {
+  transition: all var(--md-motion-duration-short4) var(--md-motion-easing-standard);
+}
+
+/* Disable animations for reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
